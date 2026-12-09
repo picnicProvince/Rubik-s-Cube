@@ -18,7 +18,15 @@ public class MoveParser {
                 if (modChar == '\'') turn = Turn.COUNTER_CLOCKWISE;
                 else if (modChar == '2') turn = Turn.DOUBLE;
             }
-            moves.add(new Move(face, turn));
+
+            Move move = new Move(face, turn);
+            if (!moves.isEmpty() && move.equals(moves.getLast()) && turn != Turn.DOUBLE) {
+                moves.removeLast();
+                moves.add(new Move(face, Turn.DOUBLE));
+            }
+            else {
+                moves.add(move);
+            }
         }
         return moves;
     }

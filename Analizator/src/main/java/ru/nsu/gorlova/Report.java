@@ -47,9 +47,15 @@ public record Report(
             for (int i = 0; i < errors().size(); i++) {
                 AnalysisError error = errors().get(i);
                 sb.append(String.format("%d. Stage: %s (Moves %d-%d)\n",
-                        i + 1, error.stage(), error.moveStart(), error.moveEnd()));
+                        i + 1, error.stage(), error.moveStart(), error.moveEnd() + 1));
                 sb.append(String.format("   Completed: %s\n", error.actualMoves()));
-                sb.append(String.format("   Recommendation: %s\n", error.suggestion()));
+                String rotation = "";
+                switch (error.getRotate()) {
+                    case 1 -> rotation = "y ";
+                    case 2 -> rotation = "y2 ";
+                    case 3 -> rotation = "y' ";
+                }
+                sb.append(String.format("   Recommendation: %s%s\n", rotation, error.suggestion()));
             }
         }
 
@@ -61,7 +67,7 @@ public record Report(
      * Вспомогательный метод для красивого форматирования информации об этапе.
      */
     private void appendStage(StringBuilder sb, String name, StageInfo info) {
-        if (info == null || !info.exists()) {
+        if (info == null || (!info.solved() && !info.exists())) {
             sb.append(String.format("%-6s: the stage was not completed\n", name));
             return;
         }
@@ -124,9 +130,13 @@ public record Report(
             StageName stage,
             int moveStart,
             int moveEnd,
+            int rotate,
             String actualMoves,
             String suggestion
     ) {
+        public int getRotate() {
+            return rotate;
+        }
         public int getMoveEnd() {
             return moveEnd;
         }

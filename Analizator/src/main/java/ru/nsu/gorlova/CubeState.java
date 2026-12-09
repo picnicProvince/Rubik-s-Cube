@@ -155,7 +155,7 @@ public class CubeState {
         return true;
     }
 
-    public int[] getStickersCopy() {
+    private int[] getStickersCopy() {
         return java.util.Arrays.copyOf(stickers, stickers.length);
     }
 
@@ -220,5 +220,11 @@ public class CubeState {
         System.out.printf("\t\t\t[%c] [%c] [%c]%n", color(array[9]), color(array[10]), color(array[11]));
         System.out.printf("\t\t\t[%c] [%c] [%c]%n", color(array[12]), color(array[13]), color(array[14]));
         System.out.printf("\t\t\t[%c] [%c] [%c]%n", color(array[15]), color(array[16]), color(array[17]));
+    }
+
+    public CubeState copyOf () {
+        CubeState copyCube = new CubeState();
+        copyCube.setStickers(this.getStickersCopy());
+        return  copyCube;
     }
 }
