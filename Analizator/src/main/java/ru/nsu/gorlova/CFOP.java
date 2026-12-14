@@ -294,7 +294,7 @@ public class CFOP {
     }
 
     private boolean chekStartWY(ArrayList<Move> rules, int startIndex, int rotate) {
-        if (rules.size() > moves.size()) {
+        if (startIndex < 0 || startIndex + rules.size() > moves.size()) {
             return false;
         }
         int oldRotationWY = rotationWY;
@@ -310,7 +310,7 @@ public class CFOP {
     }
 
     private boolean chekStartRO(ArrayList<Move> rules, int startIndex, int rotate) {
-        if (rules.size() > moves.size()) {
+        if (startIndex < 0 || startIndex + rules.size() > moves.size()) {
             return false;
         }
         int oldRotationRO = rotationRO;
@@ -326,7 +326,7 @@ public class CFOP {
     }
 
     private boolean chekStartGB(ArrayList<Move> rules, int startIndex, int rotate) {
-        if (rules.size() > moves.size()) {
+        if (startIndex < 0 || startIndex + rules.size() > moves.size()) {
             return false;
         }
         int oldRotationGB = rotationGB;
@@ -357,55 +357,38 @@ public class CFOP {
                 null, null);
     }
 
-    private boolean greenOrangeF() {
-        return index(41) / 9 == 4 && index(30) / 9 == 3
-                || index(41) / 9 == 3 && index(30) / 9 == 4
-                || index(44) / 9 == 3 && index(33) / 9 == 4 && index(11) / 9 == 1
-                || index(44) / 9 == 4 && index(33) / 9 == 3 && index(11) / 9 == 1
-                || index(44) / 9 == 3 && index(33) / 9 == 1 && index(11) / 9 == 4
-                || index(44) / 9 == 4 && index(33) / 9 == 1 && index(11) / 9 == 3
-                || index(44) / 9 == 1 && index(33) / 9 == 4 && index(11) / 9 == 3
-                || index(44) / 9 == 1 && index(33) / 9 == 3 && index(11) / 9 == 4;
+    private boolean checkEdgeWithThird(int color1, int color2) {
+        return (cube.getSticker(index(44)) == color1 && cube.getSticker(index(33)) == color2 && cube.getSticker(index(11)) == 1)
+                || (cube.getSticker(index(44)) == color1 && cube.getSticker(index(33)) == 1 && cube.getSticker(index(11)) == color2)
+                || (cube.getSticker(index(44)) == color2 && cube.getSticker(index(33)) == color1 && cube.getSticker(index(11)) == 1)
+                || (cube.getSticker(index(44)) == color2 && cube.getSticker(index(33)) == 1 && cube.getSticker(index(11)) == color1)
+                || (cube.getSticker(index(44)) == 1 && cube.getSticker(index(33)) == color1 && cube.getSticker(index(11)) == color2)
+                || (cube.getSticker(index(44)) == 1 && cube.getSticker(index(33)) == color2 && cube.getSticker(index(11)) == color1)
+                || (cube.getSticker(index(41)) == color1 && cube.getSticker(index(30)) == color2)
+                || (cube.getSticker(index(41)) == color2 && cube.getSticker(index(30)) == color1);
     }
 
     private boolean orangeBlueF() {
-        return index(41) / 9 == 5 && index(30) / 9 == 3
-                || index(41) / 9 == 3 && index(30) / 9 == 5
-                || index(44) / 9 == 3 && index(33) / 9 == 5 && index(11) / 9 == 1
-                || index(44) / 9 == 5 && index(33) / 9 == 3 && index(11) / 9 == 1
-                || index(44) / 9 == 3 && index(33) / 9 == 1 && index(11) / 9 == 5
-                || index(44) / 9 == 5 && index(33) / 9 == 1 && index(11) / 9 == 3
-                || index(44) / 9 == 1 && index(33) / 9 == 5 && index(11) / 9 == 3
-                || index(44) / 9 == 1 && index(33) / 9 == 3 && index(11) / 9 == 5;
+        return checkEdgeWithThird(5, 3);
+    }
+
+    private boolean greenOrangeF() {
+        return checkEdgeWithThird(4, 3);
     }
 
     private boolean blueRedF() {
-        return index(41) / 9 == 5 && index(30) / 9 == 2
-                || index(41) / 9 == 2 && index(30) / 9 == 5
-                || index(44) / 9 == 2 && index(33) / 9 == 5 && index(11) / 9 == 1
-                || index(44) / 9 == 5 && index(33) / 9 == 2 && index(11) / 9 == 1
-                || index(44) / 9 == 2 && index(33) / 9 == 1 && index(11) / 9 == 5
-                || index(44) / 9 == 5 && index(33) / 9 == 1 && index(11) / 9 == 2
-                || index(44) / 9 == 1 && index(33) / 9 == 5 && index(11) / 9 == 2
-                || index(44) / 9 == 1 && index(33) / 9 == 2 && index(11) / 9 == 5;
+        return checkEdgeWithThird(5, 2);
     }
 
     private boolean redGreenF() {
-        return index(41) / 9 == 4 && index(30) / 9 == 2
-                || index(41) / 9 == 2 && index(30) / 9 == 4
-                || index(44) / 9 == 2 && index(33) / 9 == 4 && index(11) / 9 == 1
-                || index(44) / 9 == 4 && index(33) / 9 == 2 && index(11) / 9 == 1
-                || index(44) / 9 == 2 && index(33) / 9 == 1 && index(11) / 9 == 4
-                || index(44) / 9 == 4 && index(33) / 9 == 1 && index(11) / 9 == 2
-                || index(44) / 9 == 1 && index(33) / 9 == 4 && index(11) / 9 == 2
-                || index(44) / 9 == 1 && index(33) / 9 == 2 && index(11) / 9 == 4;
+        return checkEdgeWithThird(4, 2);
     }
 
     private boolean situationU() {
         boolean redGreen = false, greenOrange = false, orangeBlue = false, blueRed = false;
         for (int i = 0; i < 4; i++) {
             rotationWY = i;
-            int F = index(40) / 9, R = index(31) / 9;
+            int F = cube.getSticker(index(40)), R = cube.getSticker(index(31));
             if (F == 2 && R == 4) {
                 if (greenOrangeF()) {
                     greenOrange = true;
@@ -1022,6 +1005,10 @@ public class CFOP {
                     switch (up) {
                         case CLOCKWISE -> turn = Turn.DOUBLE;
                         case DOUBLE -> turn = Turn.COUNTER_CLOCKWISE;
+                        case COUNTER_CLOCKWISE -> {
+                            return new Report.AnalysisError(Report.StageName.F2L, 0, 0, 0,
+                                    "2", null);
+                        }
                     }
                     Move newUp = new Move(Face.U, Turn.CLOCKWISE);
                     cube.rotate(newUp);
@@ -1054,7 +1041,10 @@ public class CFOP {
                     Report.AnalysisError recursion = fLL(start + 1, Turn.CLOCKWISE);
                     start--;
                     rotation = recursion.getRotate();
-                    if (recursion.actualMoves() != null && recursion.actualMoves().equals("1")) {
+                    if (recursion.actualMoves() != null && recursion.actualMoves().equals("2")) {
+                        rotation = 0;
+                    }
+                    else if (recursion.actualMoves() != null && recursion.actualMoves().equals("1")) {
                         algorithmNameSuggestion = UParser.parse(recursion.getSuggestion());
                     } else {
                         algorithmNameSuggestion = UParser.parse("U ".concat(recursion.getSuggestion()));
@@ -1063,7 +1053,9 @@ public class CFOP {
                 }
             }
             else {
-                rotation = 0;
+                cube.rotate(moves.get(start));
+                return new Report.AnalysisError(Report.StageName.F2L, start, start, 0,
+                        null, null);
             }
         }
         boolean[] flags = {false, false, false, false};
@@ -1767,6 +1759,9 @@ public class CFOP {
     }
 
     private Report.AnalysisError goodPLLReport (int ruleSize) {
+        for (Move m : moves.subList(start, start + ruleSize)) {
+            cube.rotate(m);
+        }
         return new Report.AnalysisError(Report.StageName.PLL, start, start + ruleSize - 1, 0,
                 null, null);
     }

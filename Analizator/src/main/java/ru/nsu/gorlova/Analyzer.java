@@ -11,7 +11,7 @@ public final class Analyzer {
         }
         ArrayList<Move> moves = MoveParser.parse(assembly);
         int totalMoves = moves.size();
-        if (cube.isFLLSolved()) {
+        if (cube.isPLLSolved()) {
             return null;
         }
         Report.StageInfo empty = new Report.StageInfo(0, 0, 0, false);
@@ -70,7 +70,7 @@ public final class Analyzer {
                 currentIndex++;
             }
         }
-        boolean solved = cube.isFLLSolved();
+        boolean solved = cube.isPLLSolved();
         if (!pll.exists() && solved && !pll.solved()) {
             pll = new Report.StageInfo(oll.endMove(), moves.size(), moves.size() - oll.endMove(), true);
         } else if(!cross.exists() && cube.isCrossSolved() && !cross.solved()) {

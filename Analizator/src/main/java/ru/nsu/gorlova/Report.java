@@ -49,13 +49,7 @@ public record Report(
                 sb.append(String.format("%d. Stage: %s (Moves %d-%d)\n",
                         i + 1, error.stage(), error.moveStart(), error.moveEnd() + 1));
                 sb.append(String.format("   Completed: %s\n", error.actualMoves()));
-                String rotation = "";
-                switch (error.getRotate()) {
-                    case 1 -> rotation = "y ";
-                    case 2 -> rotation = "y2 ";
-                    case 3 -> rotation = "y' ";
-                }
-                sb.append(String.format("   Recommendation: %s%s\n", rotation, error.suggestion()));
+                sb.append(String.format("   Recommendation: %s\n", error.getSuggestionFinish()));
             }
         }
 
@@ -145,6 +139,15 @@ public record Report(
         }
         public String getSuggestion() {
             return suggestion;
+        }
+        public String getSuggestionFinish() {
+            String rotation = "";
+            switch (rotate) {
+                case 1 -> rotation = "y ";
+                case 2 -> rotation = "y2 ";
+                case 3 -> rotation = "y' ";
+            }
+            return rotation + suggestion;
         }
     }
 
